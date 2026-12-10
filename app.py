@@ -6,9 +6,11 @@ from openai import OpenAI
 
 load_dotenv()
 
+MODEL_NAME = "openai/gpt-oss-20b"
+
 st.set_page_config(page_title="AI Quiz Generator", page_icon="🧠", layout="centered")
 st.title("🧠 AI Quiz Generator")
-st.caption("Powered by Groq (Free Tier) & Llama 3.3 70B")
+st.caption(f"Powered by Groq & `{MODEL_NAME}`")
 
 api_key = os.getenv("GROQ_API_KEY") or st.text_input(
     "Groq API Key",
@@ -41,7 +43,7 @@ def generate_quiz(key: str, quiz_topic: str, level: str, count: int) -> list[dic
     )
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model=MODEL_NAME,
         temperature=0.4,
         response_format={"type": "json_object"},
         messages=[
